@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Ena 🎉</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    overflow-x: hidden;
+    text-align:center;
+}
+
+.page {
+    display:none;
+    opacity:0;
+    transition:0.8s;
+}
+.active {
+    display:block;
+    opacity:1;
+}
+
+button {
+    padding:12px 20px;
+    background:#ff4b5c;
+    color:white;
+    border:none;
+    border-radius:12px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+h1, h2 {
+    font-family: 'Pacifico', cursive;
+}
+
+img {
+    width:260px;
+    border-radius:20px;
+}
+
+#typed {
+    font-family: 'Dancing Script', cursive;
+    font-size:22px;
+    color:#ff2e63;
+    width:80%;
+    margin:auto;
+}
+
+.heart {
+    position: fixed;
+    font-size: 20px;
+    animation: float 5s linear infinite;
+}
+@keyframes float {
+    from { transform: translateY(100vh);}
+    to { transform: translateY(-10vh);}
+}
+
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    animation: fall 5s linear infinite;
+}
+@keyframes fall {
+    to { transform: translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎶 BACKGROUND MUSIC -->
+<audio id="music" autoplay loop>
+<source src="bg.mp3">
+</audio>
+
+<!-- 🎂 1 -->
+<div id="page1" class="page active">
+<h1>🎉 Happy Birthday Ena 🎂</h1>
+<p>Today is all about you 💖</p>
+<button onclick="startMusic(); nextPage(2)">Open Surprise 🎁</button>
+</div>
+
+<!-- 📸 2 -->
+<div id="page2" class="page">
+<h2>Best memories with you 💕</h2>
+<img id="slide" src="photo1.jpg">
+<p id="caption">Still my favorite person 💖</p>
+<br><br>
+<button onclick="nextPage(3)">Next 💌</button>
+</div>
+
+<!-- 💌 3 -->
+<div id="page3" class="page">
+<h2>For You Ena 💌</h2>
+<p id="typed"></p>
+<br>
+<button onclick="nextPage(4)">Next 🎥</button>
+</div>
+
+<!-- 🎥 4 -->
+<div id="page4" class="page">
+<h2>Special Message 🎤</h2>
+<video width="300" controls>
+<source src="video.mp4">
+</video>
+<br><br>
+<button onclick="nextPage(5)">Next 🎁</button>
+</div>
+
+<!-- 🎁 5 -->
+<div id="page5" class="page">
+<h2>Secret 😈</h2>
+<button onclick="showSecret()">Click me</button>
+<p id="secret" style="display:none;">Happy Birthday Ena 💗
+Tu duniya ki sabse pyaari aur sabse dangerous best friend hai 😅
+Choti si baat pe mujhe peet deti hai aur bolti hai ‘this is my love language’ 💗🧿🫂
+Bas yaad rakh… ek din main bhi return gift dungi 😁😂
+Par sach bolu toh teri ye hi pagalpanti mujhe sabse zyada pasand hai 💖
+Tu meri life ka sabse cute headache hai 😌✨
+Love you yaar, hamesha aise hi mujhe marte rehna… par thoda kam 😂🤗💖</p>
+<br><br>
+<button onclick="nextPage(6)">Next 🎶</button>
+</div>
+
+<!-- 🎶 6 -->
+<div id="page6" class="page">
+<h2>Our Song 🎧</h2>
+<button onclick="playSpecial()">Play Our Song 💖</button>
+<br><br>
+<button onclick="nextPage(7)">Next 🎮</button>
+</div>
+
+<!-- 🎮 7 -->
+<div id="page7" class="page">
+<h2>Things I Love About You 💖</h2>
+<ul>
+<li>Your smile 😍</li>
+<li>Your craziness 😂</li>
+<li>Your support 🫶</li>
+<li>Everything about you 💕</li>
+</ul>
+
+<h3>Quiz 😜</h3>
+<p>Who is your best friend?</p>
+<button onclick="alert('Correct 😎')">Riya</button>
+<button onclick="alert('Wrong 😏')">Someone else</button>
+
+<h3>Countdown ⏳</h3>
+<p id="countdown"></p>
+
+<br><br>
+<button onclick="nextPage(8)">Next 🎂</button>
+</div>
+
+<!-- 🎂 8 -->
+<div id="page8" class="page">
+<h2>Make a Wish 🎂</h2>
+<h1 id="candle">🕯️</h1>
+<button onclick="blowCandle()">Blow Candle 🎂</button>
+<p id="wish" style="display:none;">✨ Wish granted 💖… but <terms></terms> & conditions apply — you      ’re stuck with me forever 😈✨💖</p>
+</div>
+
+<script>
+
+/* Navigation */
+function nextPage(n){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('page'+n).classList.add('active');
+}
+
+/* Start music (fix autoplay issue) */
+function startMusic(){
+let m = document.getElementById("music");
+m.play();
+}
+
+/* Switch to special song */
+function playSpecial(){
+let m = document.getElementById("music");
+m.src = "song.mp3";
+m.play();
+}
+
+/* Slideshow */
+let imgs=["photo1.jpg","photo2.jpg","photo3.jpg"];
+let i=0;
+setInterval(()=>{
+i=(i+1)%imgs.length;
+document.getElementById("slide").src=imgs[i];
+},2000);
+
+/* Typing */
+let text="Happy Birthday meri pyaari si pagal 🫶❤️\n\
+Tu meri life ka vo hissa hai jiske bina sab kuch adhura lagta hai.\n\
+Tu sirf meri best friend nahi hai… tu meri babu hai, mera bccha hai, meri habit hai, meri aadat hai, meri daily dose of happiness hai 😌\n\
+Tere saath- har choti si baat bhi special ban jaati hai… chahe vo hasi ho ya faltu ki ladai 😂\n\
+Aur sach bolu… tu hai toh sab kuch hai, tu nahi toh kuch bhi nahi.\n\
+Main bas yahi wish karti hoon ki teri life mein hamesha khushiyan hi khushiyan ho… aur agar kabhi koi problem aaye na, toh usse pehle main aa jaun 😎❤️\n\
+Stay the same crazy, loving and pure soul 💫\n\
+Aur haan… mujhe kabhi mat chhodna warna dekh lena 😏\n\
+I love you infinity ♾️\n\
+Happy Birthday once again mere Gulab Jamun 🎂❤️";
+let j=0;
+function type(){
+if(j<text.length){
+document.getElementById("typed").innerHTML+=text.charAt(j);
+j++;
+setTimeout(type,40);
+}
+}
+type();
+
+/* Secret */
+function showSecret(){
+document.getElementById("secret").style.display="block";
+}
+
+/* Countdown */
+let date=new Date("April 2, 2026").getTime();
+setInterval(()=>{
+let now=new Date().getTime();
+let d=Math.floor((date-now)/(1000*60*60*24));
+document.getElementById("countdown").innerHTML=d+" days left 🎉";
+},1000);
+
+/* Candle */
+function blowCandle(){
+document.getElementById("candle").innerHTML="💨";
+document.getElementById("wish").style.display="block";
+}
+
+/* Effects */
+for(let i=0;i<50;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"%";
+c.style.background="hsl("+Math.random()*360+",100%,50%)";
+document.body.appendChild(c);
+}
+
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"%";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+},300);
+
+</script>
+
+</body>
+</html>
